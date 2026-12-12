@@ -3,6 +3,7 @@ return {
   config = function()
     require("java").setup()
     vim.lsp.config("jdtls", {
+      filetypes = { "java", "jproperties", "groovy" },
       settings = {
         java = {
           format = {
@@ -16,6 +17,16 @@ return {
       },
     })
     vim.lsp.enable("jdtls")
+
+    -- vim.api.nvim_create_autocmd("LspAttach", {
+    --   pattern = "*.groovy",
+    --   callback = function(ev)
+    --     local client = vim.lsp.get_client_by_id(ev.data.client_id)
+    --     if client then
+    --       client.server_capabilities.semanticTokensProvider = nil
+    --     end
+    --   end,
+    -- })
 
     -- Java-only mappings (buffer-local, created for every Java buffer)
     vim.api.nvim_create_autocmd("FileType", {
